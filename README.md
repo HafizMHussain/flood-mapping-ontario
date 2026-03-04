@@ -2,8 +2,6 @@
 
 **Sentinel-1 SAR + Random Forest | Spring 2019 | Eastern Ontario**
 
-Pre-application project for a M.Sc. position at the University of Guelph under Dr. Ben DeVries (Satellite Earth Observation Lab).
-
 ---
 
 ## What this project does
