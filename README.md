@@ -1,6 +1,15 @@
 ﻿# Flood Mapping on Agricultural Land, Ontario, Canada
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+![Google Earth Engine](https://img.shields.io/badge/Google%20Earth%20Engine-4285F4?logo=google&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-F7931E?logo=scikit-learn&logoColor=white)
+![Sentinel-1](https://img.shields.io/badge/Sentinel--1-SAR%20C--band-2E8B57?logo=ESA&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
 **Sentinel-1 SAR + Random Forest | Spring 2019 | Eastern Ontario**
+
+
 
 ---
 
@@ -19,6 +28,14 @@ Everything runs on Google Earth Engine through Python so there is no need to dow
 - **Location:** Eastern Ontario, Canada (approx. -76.6 to -74.5 W, 44.8 to 46.4 N)
 - **Flood event:** Spring 2019, Province of Ontario declared a flood emergency in April
 - **Agricultural context:** ~2.64 million ha of agricultural land in the study region (AAFC ACI 2019)
+
+**Pre-flood vs. flood-period SAR backscatter**
+
+![SAR comparison panel](outputs/figures/publication/sar_comparison_panel.png)
+
+**Monthly SAR animation  January to August 2019**
+
+![SAR flood progression animation](outputs/figures/animations/SAR_flood_progression_2019.gif)
 
 ---
 
@@ -41,9 +58,51 @@ These are the numbers from running the full notebook.
 | 9-year cumulative | 429 ha-years |
 | Ag land at HIGH or VERY HIGH risk | 89.2% of sampled pixels |
 
+**Main flood map  Spring 2019**
+
+![Publication flood map Ontario 2019](outputs/figures/publication/publication_flood_map_ontario_2019.png)
+
 **A note on RF accuracy:** Training labels are generated from the SAR threshold rule itself, so the model is essentially learning to replicate the threshold rather than validating against independent ground truth. The 100% accuracy on synthetic labels is expected but does not reflect real-world performance. Published benchmarks for this type of SAR flood classifier are 88-95% accuracy and AUC 0.85-0.96 (DeVries et al. 2020, Landuyt et al. 2019). The feature importance ranking in this notebook (VV_change > z_score > VV_post) matches what those papers report.
 
 **A note on flood area differences:** The main 2019 analysis gives 67 ha on crops, while the multi-year analysis gives ~31 ha for the same year. The difference comes from the reference window. The main analysis uses a fixed Jan-Mar composite. The multi-year code uses a dynamic 3-month window per year, which shifts the baseline slightly. Both runs use the same detection thresholds (z < -1.5 and delta-dB < -3).
+
+---
+
+## Multi-year flood frequency (2016-2024)
+
+![Multi-year flood frequency](outputs/figures/publication/multiyear_flood_frequency.png)
+
+---
+
+## Flood risk and vulnerability index
+
+![Flood risk vulnerability index](outputs/figures/publication/flood_risk_vulnerability_index.png)
+
+---
+
+## ML model evaluation
+
+**Random Forest confusion matrix, ROC, PR curve, and feature importance**
+
+![RF evaluation](outputs/figures/publication/rf_evaluation.png)
+
+**Advanced diagnostics  permutation importance, partial dependence, calibration, decision surface**
+
+![Advanced ML diagnostics](outputs/figures/publication/advanced_ml_diagnostics.png)
+
+---
+
+## SAR crop temporal signatures
+
+Monthly VV and VH profiles for different crop classes across the growing season.
+
+![SAR crop temporal signatures](outputs/figures/publication/sar_crop_temporal_signatures.png)
+
+---
+
+## Full analysis dashboard
+
+![Full analysis dashboard](outputs/figures/publication/full_analysis_dashboard.png)
 
 ---
 
@@ -93,7 +152,7 @@ flood_mapping_ontario/
 
 ```bash
 # clone the repo
-git clone https://github.com/YOUR_USERNAME/flood-mapping-ontario.git
+git clone https://github.com/HafizMHussain/flood-mapping-ontario.git
 cd flood-mapping-ontario/flood_mapping_ontario
 
 # create and activate a virtual environment
@@ -174,3 +233,4 @@ One limitation is that flooding under dense vegetation canopy is hard to detect 
 - AAFC (2019). Annual Crop Inventory. Agriculture and Agri-Food Canada. https://www.agr.gc.ca/atlas/aci
 
 ---
+
