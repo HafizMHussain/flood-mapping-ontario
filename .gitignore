@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# GEE credentials
+.config/
+credentials
+
+# Large raster outputs (uncomment if you want to exclude figures too)
+# outputs/figures/
+
+# GeoTIFF and data exports
+outputs/geotiffs/
+outputs/data/
+outputs/*.tif
+outputs/*.tiff
+
+# Utility/fix scripts (local use only)
+fix_calibration.py
+fix_paths.py
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
